@@ -2,7 +2,7 @@
 
 ## Scenario
 
-On my first shift, I was greeted by an internal alert on the SOC dashboard titled **"Unusual VPN login of susan.martin@probablyfine.thm from 37.19.201.132 (Singapore)."**
+On your first shift, you was greeted by an internal alert on the SOC dashboard titled **"Unusual VPN login of susan.martin@probablyfine.thm from 37.19.201.132 (Singapore)."**
 
 The SOC handover notes did mention that Susan from Marketing is in Singapore, attending a security vendor conference — so it's probably just fine. But SOC procedure requires verifying each IP in the threat intel platform **TryDetectThis** before closing out an alert.
 
@@ -22,7 +22,7 @@ I got this answer from the introduction text — this IP is used for providing t
 
 ### Security Check Tool
 
-Here the scenario shifts: my teammates reached out to Susan, and she confirmed she did **not** log in to the company VPN. She also mentioned that while using a public Wi-Fi hotspot at a cafe, she was suddenly prompted to install a "security check" tool, which she did. Host telemetry then revealed a suspicious binary with the hash:
+Here the scenario shifts: your teammates reached out to Susan, and she confirmed she did **not** log in to the company VPN. She also mentioned that while using a public Wi-Fi hotspot at a cafe, she was suddenly prompted to install a "security check" tool, which she did. Host telemetry then revealed a suspicious binary with the hash:
 
 ```
 b8e02f2bc0ffb42e8cf28e37a26d8d825f639079bf6d948f8debab6440ee5630

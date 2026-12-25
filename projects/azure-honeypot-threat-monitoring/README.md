@@ -41,40 +41,9 @@ Microsoft Sentinel
 5. Create a Log Analytics Workspace and enable Microsoft Sentinel on it.
 6. Install the **Windows Security Events** solution from the Content hub and configure the **Windows Security Events via AMA** data connector.
 7. Upload `geoip-sentinel-watchlist.csv` as a Sentinel Watchlist (`SearchKey`: `network`) and import `map.json` into a Sentinel Workbook using the Advanced Editor.
-8. Create scheduled KQL analytics rules (see below) with `IP` → `Address` → `IpAddress` entity mapping and incident creation enabled.
+8. Create scheduled KQL analytics rules for failed logons (`EventID == 4625`) with `IP` → `Address` → `IpAddress` entity mapping and incident creation enabled.
 9. Create an AbuseIPDB account and API key, then deploy a Logic App playbook triggered on Sentinel incidents to query `https://api.abuseipdb.com/api/v2/check` (`maxAgeInDays=90`) and post the parsed results back as an incident comment.
 10. Grant Logic Apps playbook permissions on the resource group and verify end-to-end execution from an incident's run history.
-
-## KQL Detection Rules (Event ID `4625`)
-
-All rules run on a **2-minute** schedule with a **1-day** lookback and map `IpAddress` to the `IP` entity (`Address`).
-
-### 1. Brute Force Detection
-Detects repeated failed logins against the same account from a single IP within 5 minutes.
-```kql
-SecurityEvent
-| where EventID == 4625
-| summarize FailedAttempts = count() by IpAddress, TargetAccount, Computer, bin(TimeGenerated, 5m)
-| where FailedAttempts >= 10
-```
-
-### 2. Password Spraying
-Detects a single IP targeting 5 or more distinct accounts within 10 minutes.
-```kql
-SecurityEvent
-| where EventID == 4625
-| summarize TargetedAccounts = dcount(TargetAccount), AccountList = make_set(TargetAccount, 20) by IpAddress, bin(TimeGenerated, 10m)
-| where TargetedAccounts >= 5
-```
-
-### 3. Distributed Brute Force
-Detects 5 or more unique source IPs targeting the same account within 15 minutes.
-```kql
-SecurityEvent
-| where EventID == 4625
-| summarize UniqueIPs = dcount(IpAddress), SourceIPs = make_set(IpAddress, 20) by TargetAccount, bin(TimeGenerated, 15m)
-| where UniqueIPs >= 5
-```
 
 ## Geolocation Workbook (`map.json`)
 
